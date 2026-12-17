@@ -71,11 +71,21 @@ final class OpenApiProcessorTest extends TestCase
         $processor = new ExecutionResultProcessor();
         $processor->process($spec);
         self::assertTrue($spec->components->schemas->ExecutionResponseSchema->properties->result->{'x-unconstrained-value'});
+        self::assertTrue($spec->components->schemas->ExecutionTraceStepResponseSchema->properties->input->{'x-unconstrained-value'});
 
         $spec->components->schemas->ExecutionResponseSchema->properties->result->anyOf = [];
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Unexpected execution result schema.');
         $processor->process($spec);
+    }
+
+    public function testExecutionTraceStepInputMustMatchExpectedSchema(): void
+    {
+        $spec = $this->fixture();
+        $spec->components->schemas->ExecutionTraceStepResponseSchema->properties->input->anyOf = [];
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Unexpected execution input schema.');
+        (new ExecutionResultProcessor())->process($spec);
     }
 
     public function testParameterExamplesIncludeInlineAndReferencedEnums(): void
@@ -153,6 +163,7 @@ final class OpenApiProcessorTest extends TestCase
         {
           "components": {"schemas": {
             "ExecutionResponseSchema": {"properties": {"result": {"anyOf": [{}, {"type": "null"}]}}},
+            "ExecutionTraceStepResponseSchema": {"properties": {"input": {"anyOf": [{}, {"type": "null"}]}}},
             "Status": {"enum": [42]}
           }},
           "paths": {"endpoint": {"get": {

@@ -20,6 +20,7 @@ use Ibexa\AgentPlatform\Model\ConversationFeedbackPayloadSchema;
 use Ibexa\AgentPlatform\Model\CreateAgentPayloadSchema;
 use Ibexa\AgentPlatform\Model\ExecutionResponseSchema;
 use Ibexa\AgentPlatform\Model\ExecutionStatus;
+use Ibexa\AgentPlatform\Model\ExecutionTraceStepResponseSchema;
 use Ibexa\AgentPlatform\Model\ModelInterface;
 use Ibexa\AgentPlatform\Model\ModelReference;
 use Ibexa\AgentPlatform\Model\ModelShortlistResponseSchema;
@@ -243,6 +244,18 @@ final class GeneratedClientTest extends TestCase
             );
             self::assertInstanceOf(ExecutionResponseSchema::class, $execution);
             self::assertEquals($result, $execution->getResult());
+        }
+    }
+
+    public function testExecutionTraceStepInputAcceptsObjectsAndNull(): void
+    {
+        foreach ([(object) ['args' => (object) ['q' => 'x']], null] as $input) {
+            $step = ObjectSerializer::deserialize(
+                (object) ['input' => $input],
+                ExecutionTraceStepResponseSchema::class,
+            );
+            self::assertInstanceOf(ExecutionTraceStepResponseSchema::class, $step);
+            self::assertEquals($input, $step->getInput());
         }
     }
 

@@ -61,6 +61,35 @@
     },
     "config": {
         "sort-packages": true,
-        "allow-plugins": false
+        "allow-plugins": false,
+        "audit": {
+            "ignore": {
+                "ibexa/user": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/solr": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/post-install": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/http-cache": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/graphql": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/fieldtype-richtext": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/core": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/admin-ui-assets": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "ibexa/admin-ui": "The affected version range published on Packagist for advisories of Ibexa packages covers whole release lines, including the fixed versions",
+                "PKSA-1zf2-mpbq-tsnn": "The affected 3rd party component has no fixed version on the 7.x line required by ibexa/connector-quable and ibexa/connector-raptor, the fix exists only in the BC-breaking 8.x line",
+                "PKSA-21wm-x3xt-5ybf": "The affected 3rd party component has no fixed version on the 7.x line required by ibexa/connector-quable and ibexa/connector-raptor, the fix exists only in the BC-breaking 8.x line",
+                "PKSA-428g-81ff-z5hs": "The affected 3rd party component has no fixed version on the 7.x line required by ibexa/connector-quable and ibexa/connector-raptor, the fix exists only in the BC-breaking 8.x line",
+                "PKSA-ssz8-rhq3-4yrf": "The affected 3rd party component has no fixed version on the 7.x line required by ibexa/connector-quable and ibexa/connector-raptor, the fix exists only in the BC-breaking 8.x line",
+                "PKSA-nc2w-7z6g-9cgp": "The affected 3rd party component has no fixed version on the 7.x line required by ibexa/connector-quable and ibexa/connector-raptor, the fix exists only in the BC-breaking 8.x line",
+                "PKSA-dsd6-6541-26zs": "The affected version range published on Packagist covers every version of the 3rd party component, including the fixed ones",
+                "PKSA-jms4-fggn-5mmn": "The affected version range published on Packagist covers every version of the 3rd party component, including the fixed ones",
+                "PKSA-yw1m-4rb2-k62j": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-7hp8-6jmc-8rnm": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-8zrx-kb98-ks5r": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-tmwv-kd81-1s1f": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-xfg8-539h-2dnq": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-73fb-bh12-j3mr": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-4tv9-q4tx-dtbw": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-6qnp-f1m6-z5rd": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP",
+                "PKSA-w9tt-7782-78jx": "The affected 3rd party component has no fixed version on the release line required by Ibexa DXP"
+            }
+        }
     }
 }

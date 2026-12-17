@@ -13,6 +13,7 @@ namespace Ibexa\Tests\AgentPlatform\Generated\Api;
 use Ibexa\AgentPlatform\ApiException;
 use Ibexa\AgentPlatform\Client\AgentsApi;
 use Ibexa\AgentPlatform\Configuration;
+use Ibexa\AgentPlatform\Model\AgentBookmarkPayloadSchema;
 use Ibexa\AgentPlatform\Model\CreateAgentPayloadSchema;
 use Ibexa\AgentPlatform\Model\LinkMCPServerPayloadSchema;
 use Ibexa\AgentPlatform\Model\UpdateAgentPayloadSchema;
@@ -22,6 +23,46 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 
 final class AgentsApiTest extends GeneratedContractTestCase
 {
+    public function testBookmarkAgentContract(): void
+    {
+        $arguments = [56, new AgentBookmarkPayloadSchema()];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new AgentsApi($http, $config);
+        $request = $api->bookmarkAgentRequest(...$arguments);
+
+        self::assertSame('PATCH', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/agents/{agent_id}/bookmark')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->bookmarkAgent(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBookmarkAgentResponse(): void
+    {
+        $arguments = [56, new AgentBookmarkPayloadSchema()];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('')));
+        $api = new AgentsApi($http);
+        [$value, $status, $headers] = $api->bookmarkAgentWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('', $value);
+    }
+
     public function testCreateAgentContract(): void
     {
         $arguments = [new CreateAgentPayloadSchema()];
@@ -100,6 +141,86 @@ final class AgentsApiTest extends GeneratedContractTestCase
         self::assertSame(200, $status);
         self::assertIsArray($headers);
         $this->assertResponseType('', $value);
+    }
+
+    public function testDuplicateAgentContract(): void
+    {
+        $arguments = [56, null];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new AgentsApi($http, $config);
+        $request = $api->duplicateAgentRequest(...$arguments);
+
+        self::assertSame('POST', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/agents/{agent_id}/duplicate')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->duplicateAgent(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testDuplicateAgentResponse(): void
+    {
+        $arguments = [56, null];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\DuplicateAgentResponseSchema')));
+        $api = new AgentsApi($http);
+        [$value, $status, $headers] = $api->duplicateAgentWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\DuplicateAgentResponseSchema', $value);
+    }
+
+    public function testExportAgentContract(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new AgentsApi($http, $config);
+        $request = $api->exportAgentRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/agents/{agent_id}/export')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->exportAgent(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testExportAgentResponse(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('string')));
+        $api = new AgentsApi($http);
+        [$value, $status, $headers] = $api->exportAgentWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('string', $value);
     }
 
     public function testGetAgentContract(): void
@@ -824,7 +945,7 @@ final class AgentsApiTest extends GeneratedContractTestCase
 
     public function testListAgentsContract(): void
     {
-        $arguments = [null, null, null, null];
+        $arguments = [null, null, null, null, null, null];
         $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
         $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
         $api = new AgentsApi($http, $config);
@@ -852,7 +973,7 @@ final class AgentsApiTest extends GeneratedContractTestCase
 
     public function testListAgentsResponse(): void
     {
-        $arguments = [null, null, null, null];
+        $arguments = [null, null, null, null, null, null];
         $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\AgentListResponseSchema')));
         $api = new AgentsApi($http);
         [$value, $status, $headers] = $api->listAgentsWithHttpInfo(...$arguments);

@@ -1,0 +1,46 @@
+name: Update API client
+
+on:
+    workflow_dispatch: ~
+
+permissions:
+    contents: write
+    pull-requests: write
+
+jobs:
+    update-client:
+        name: Download specification and regenerate client
+        runs-on: "ubuntu-26.04"
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   uses: ibexa/gh-workflows/actions/composer-install@main
+                with:
+                    php-version: '8.3'
+                    gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
+                    gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
+
+            -   name: Download OpenAPI specification
+                run: |
+                    curl -fsSL --retry 3 -o generator/openapi.json.new https://api.ibexa.ai/api/v1/openapi.json
+                    php -r 'json_decode(file_get_contents("generator/openapi.json.new"), false, 512, JSON_THROW_ON_ERROR);'
+                    mv generator/openapi.json.new generator/openapi.json
+
+            -   name: Regenerate client
+                run: ./update.sh
+
+            -   name: Read specification version
+                id: spec
+                run: echo "version=$(php -r 'echo json_decode(file_get_contents("generator/openapi.json"))->info->version;')" >> "$GITHUB_OUTPUT"
+
+            -   name: Create pull request
+                uses: peter-evans/create-pull-request@v7
+                with:
+                    branch: automation/update-api-client
+                    commit-message: Updated API client to specification ${{ steps.spec.outputs.version }}
+                    title: Updated API client to specification ${{ steps.spec.outputs.version }}
+                    body: |
+                        Automated update from https://api.ibexa.ai/api/v1/openapi.json.
+
+                        Specification version: `${{ steps.spec.outputs.version }}`
+                    delete-branch: true

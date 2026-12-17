@@ -3,9 +3,6 @@ inputSpec: /spec/openapi.json
 outputDir: /local/src
 skipValidateSpec: true
 
-openapiNormalizer:
-  FILTER: "tag:public"
-
 globalProperties:
   models: ""
   modelDocs: false

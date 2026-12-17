@@ -86,9 +86,9 @@ last event ID. HTTP, network, and invalid event payload errors raise `ApiExcepti
 
 ## Regenerating the client
 
-Contributors can regenerate the client from the checked-in
-`generator/openapi.json` snapshot. Install Composer dependencies and Docker,
-then run:
+To regenerate the client, replace `generator/openapi.json` with the current
+public-only production specification, install Composer dependencies and
+Docker, then run:
 
 ```bash
 ./update.sh

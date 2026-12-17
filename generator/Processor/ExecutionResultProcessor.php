@@ -12,10 +12,17 @@ final class ExecutionResultProcessor implements SpecProcessor
 {
     public function process(\stdClass $spec): void
     {
-        $resultSchema = $spec->components->schemas->ExecutionResponseSchema->properties->result;
-        if (($resultSchema->anyOf ?? null) != [(object) [], (object) ['type' => 'null']]) {
-            throw new \RuntimeException('Unexpected execution result schema.');
+        $this->markUnconstrained($spec->components->schemas->ExecutionResponseSchema->properties->result, 'result');
+        $this->markUnconstrained($spec->components->schemas->ExecutionTraceStepResponseSchema->properties->input, 'input');
+    }
+
+    private function markUnconstrained(
+        \stdClass $schema,
+        string $name
+    ): void {
+        if (($schema->anyOf ?? null) != [(object) [], (object) ['type' => 'null']]) {
+            throw new \RuntimeException(sprintf('Unexpected execution %s schema.', $name));
         }
-        $resultSchema->{'x-unconstrained-value'} = true;
+        $schema->{'x-unconstrained-value'} = true;
     }
 }

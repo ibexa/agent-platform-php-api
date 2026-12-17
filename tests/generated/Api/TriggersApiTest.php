@@ -141,49 +141,9 @@ final class TriggersApiTest extends GeneratedContractTestCase
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\TriggerResponseSchema', $value);
     }
 
-    public function testListTriggerCategoriesContract(): void
-    {
-        $arguments = [];
-        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
-        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
-        $api = new TriggersApi($http, $config);
-        $request = $api->listTriggerCategoriesRequest(...$arguments);
-
-        self::assertSame('GET', $request->getMethod());
-        $pathPattern = implode('/', array_map(
-            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
-            explode('/', '/api/v1/triggers/categories')
-        ));
-        self::assertMatchesRegularExpression(
-            '~^' . $pathPattern . '$~',
-            $request->getUri()->getPath()
-        );
-        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
-        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
-        try {
-            $api->listTriggerCategories(...$arguments);
-            self::fail('Expected an HTTP error.');
-        } catch (ApiException $exception) {
-            self::assertSame(403, $exception->getCode());
-            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
-        }
-    }
-
-    public function testListTriggerCategoriesResponse(): void
-    {
-        $arguments = [];
-        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\TriggerCategoryListResponseSchema')));
-        $api = new TriggersApi($http);
-        [$value, $status, $headers] = $api->listTriggerCategoriesWithHttpInfo(...$arguments);
-
-        self::assertSame(200, $status);
-        self::assertIsArray($headers);
-        $this->assertResponseType('\Ibexa\AgentPlatform\Model\TriggerCategoryListResponseSchema', $value);
-    }
-
     public function testListTriggerDefinitionsContract(): void
     {
-        $arguments = [];
+        $arguments = [null, null, null];
         $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
         $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
         $api = new TriggersApi($http, $config);
@@ -211,7 +171,7 @@ final class TriggersApiTest extends GeneratedContractTestCase
 
     public function testListTriggerDefinitionsResponse(): void
     {
-        $arguments = [];
+        $arguments = [null, null, null];
         $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\TriggerDefinitionListResponseSchema')));
         $api = new TriggersApi($http);
         [$value, $status, $headers] = $api->listTriggerDefinitionsWithHttpInfo(...$arguments);
@@ -219,6 +179,46 @@ final class TriggersApiTest extends GeneratedContractTestCase
         self::assertSame(200, $status);
         self::assertIsArray($headers);
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\TriggerDefinitionListResponseSchema', $value);
+    }
+
+    public function testListTriggerSourcesContract(): void
+    {
+        $arguments = [];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new TriggersApi($http, $config);
+        $request = $api->listTriggerSourcesRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/triggers/sources')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->listTriggerSources(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testListTriggerSourcesResponse(): void
+    {
+        $arguments = [];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\TriggerSourceListResponseSchema')));
+        $api = new TriggersApi($http);
+        [$value, $status, $headers] = $api->listTriggerSourcesWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\TriggerSourceListResponseSchema', $value);
     }
 
     public function testListTriggersContract(): void

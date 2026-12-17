@@ -18,6 +18,7 @@ use Ibexa\AgentPlatform\Model\MoveNodePayloadSchema;
 use Ibexa\AgentPlatform\Model\SuggestDocumentTitlePayloadSchema;
 use Ibexa\AgentPlatform\Model\UpdateDocumentContentPayloadSchema;
 use Ibexa\AgentPlatform\Model\UpdateNodePayloadSchema;
+use Ibexa\AgentPlatform\Model\UpdateSkillDraftPayloadSchema;
 use Ibexa\Tests\AgentPlatform\GeneratedContractTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -224,6 +225,126 @@ final class KnowledgeBaseApiTest extends GeneratedContractTestCase
         $this->assertResponseType('', $value);
     }
 
+    public function testBaseDiscardSkillDraftContract(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseDiscardSkillDraftRequest(...$arguments);
+
+        self::assertSame('DELETE', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/versions/{version_id}')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseDiscardSkillDraft(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseDiscardSkillDraftResponse(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseDiscardSkillDraftWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('', $value);
+    }
+
+    public function testBaseExportSkillContract(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseExportSkillRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/export')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseExportSkill(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseExportSkillResponse(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\SplFileObject')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseExportSkillWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\SplFileObject', $value);
+    }
+
+    public function testBaseExportSkillVersionContract(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseExportSkillVersionRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/versions/{version_id}/export')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseExportSkillVersion(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseExportSkillVersionResponse(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\SplFileObject')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseExportSkillVersionWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\SplFileObject', $value);
+    }
+
     public function testBaseGetDocumentContract(): void
     {
         $arguments = [56];
@@ -421,6 +542,166 @@ final class KnowledgeBaseApiTest extends GeneratedContractTestCase
         self::assertSame(200, $status);
         self::assertIsArray($headers);
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeBaseOverviewResponseSchema', $value);
+    }
+
+    public function testBaseGetSkillContract(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseGetSkillRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseGetSkill(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseGetSkillResponse(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseGetSkillWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillResponseSchema', $value);
+    }
+
+    public function testBaseGetSkillTemplateContract(): void
+    {
+        $arguments = [];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseGetSkillTemplateRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/skills/template')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseGetSkillTemplate(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseGetSkillTemplateResponse(): void
+    {
+        $arguments = [];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillTemplateResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseGetSkillTemplateWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillTemplateResponseSchema', $value);
+    }
+
+    public function testBaseGetSkillVersionContract(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseGetSkillVersionRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/versions/{version_id}')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseGetSkillVersion(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseGetSkillVersionResponse(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseGetSkillVersionWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionResponseSchema', $value);
+    }
+
+    public function testBaseImportSkillContract(): void
+    {
+        $arguments = [new \SplFileObject(__FILE__, 'r'), null, null];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseImportSkillRequest(...$arguments);
+
+        self::assertSame('POST', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/skills/import')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseImportSkill(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseImportSkillResponse(): void
+    {
+        $arguments = [new \SplFileObject(__FILE__, 'r'), null, null];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeNodeResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseImportSkillWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeNodeResponseSchema', $value);
     }
 
     public function testBaseListAgentsUsingKnowledgeNodeContract(): void
@@ -663,6 +944,86 @@ final class KnowledgeBaseApiTest extends GeneratedContractTestCase
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeNodeListResponseSchema', $value);
     }
 
+    public function testBaseListSkillVersionsContract(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseListSkillVersionsRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/versions')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseListSkillVersions(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseListSkillVersionsResponse(): void
+    {
+        $arguments = [56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionListResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseListSkillVersionsWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionListResponseSchema', $value);
+    }
+
+    public function testBaseListSkillsContract(): void
+    {
+        $arguments = [null, null, null, null, null];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseListSkillsRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/skills')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseListSkills(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseListSkillsResponse(): void
+    {
+        $arguments = [null, null, null, null, null];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillListResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseListSkillsWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillListResponseSchema', $value);
+    }
+
     public function testBaseMoveNodeContract(): void
     {
         $arguments = [56, new MoveNodePayloadSchema()];
@@ -743,6 +1104,46 @@ final class KnowledgeBaseApiTest extends GeneratedContractTestCase
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeDocumentVersionResponseSchema', $value);
     }
 
+    public function testBasePublishSkillVersionContract(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->basePublishSkillVersionRequest(...$arguments);
+
+        self::assertSame('POST', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/versions/{version_id}/publish')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->basePublishSkillVersion(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBasePublishSkillVersionResponse(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->basePublishSkillVersionWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionResponseSchema', $value);
+    }
+
     public function testBaseRestoreDocumentVersionAsDraftContract(): void
     {
         $arguments = [56, 56];
@@ -821,6 +1222,46 @@ final class KnowledgeBaseApiTest extends GeneratedContractTestCase
         self::assertSame(200, $status);
         self::assertIsArray($headers);
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeDocumentVersionResponseSchema', $value);
+    }
+
+    public function testBaseRollbackSkillVersionContract(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseRollbackSkillVersionRequest(...$arguments);
+
+        self::assertSame('POST', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill/versions/{version_id}/rollback')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseRollbackSkillVersion(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseRollbackSkillVersionResponse(): void
+    {
+        $arguments = [56, 56];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseRollbackSkillVersionWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillVersionResponseSchema', $value);
     }
 
     public function testBaseSuggestDocumentTitleContract(): void
@@ -941,6 +1382,46 @@ final class KnowledgeBaseApiTest extends GeneratedContractTestCase
         self::assertSame(200, $status);
         self::assertIsArray($headers);
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeNodeResponseSchema', $value);
+    }
+
+    public function testBaseUpdateSkillDraftContract(): void
+    {
+        $arguments = [56, new UpdateSkillDraftPayloadSchema()];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new KnowledgeBaseApi($http, $config);
+        $request = $api->baseUpdateSkillDraftRequest(...$arguments);
+
+        self::assertSame('PUT', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/knowledge-base/nodes/{node_id}/skill')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->baseUpdateSkillDraft(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testBaseUpdateSkillDraftResponse(): void
+    {
+        $arguments = [56, new UpdateSkillDraftPayloadSchema()];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\KnowledgeSkillResponseSchema')));
+        $api = new KnowledgeBaseApi($http);
+        [$value, $status, $headers] = $api->baseUpdateSkillDraftWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\KnowledgeSkillResponseSchema', $value);
     }
 
     public function testBaseUploadKnowledgeDocumentAttachmentContract(): void

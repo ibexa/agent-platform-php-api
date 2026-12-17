@@ -58,6 +58,45 @@ final class WebhooksApiTest extends GeneratedContractTestCase
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\RemoteSourceWebhookResponseSchema', $value);
     }
 
+    public function testReceiveStripeWebhookContract(): void
+    {
+        $arguments = [null];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new WebhooksApi($http, $config);
+        $request = $api->receiveStripeWebhookRequest(...$arguments);
+
+        self::assertSame('POST', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/webhooks/stripe')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        try {
+            $api->receiveStripeWebhook(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testReceiveStripeWebhookResponse(): void
+    {
+        $arguments = [null];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\StripeWebhookResponseSchema')));
+        $api = new WebhooksApi($http);
+        [$value, $status, $headers] = $api->receiveStripeWebhookWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\StripeWebhookResponseSchema', $value);
+    }
+
     public function testReceiveWebhookContract(): void
     {
         $arguments = ['token_example', null];

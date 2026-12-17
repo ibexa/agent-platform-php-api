@@ -194,6 +194,46 @@ final class ExecutionsApiTest extends GeneratedContractTestCase
         $this->assertResponseType('\Ibexa\AgentPlatform\Model\ExecutionResponseSchema', $value);
     }
 
+    public function testGetExecutionTraceContract(): void
+    {
+        $arguments = [56, null, null, null, null, null];
+        $http = new MockHttpClient(new MockResponse('{"detail":"Forbidden"}', ['http_code' => 403]));
+        $config = (new Configuration())->setHost('https://example.test')->setAccessToken('test-token');
+        $api = new ExecutionsApi($http, $config);
+        $request = $api->getExecutionTraceRequest(...$arguments);
+
+        self::assertSame('GET', $request->getMethod());
+        $pathPattern = implode('/', array_map(
+            static fn (string $segment): string => str_contains($segment, '{') ? '[^/]+' : preg_quote($segment, '~'),
+            explode('/', '/api/v1/executions/{execution_id}/trace')
+        ));
+        self::assertMatchesRegularExpression(
+            '~^' . $pathPattern . '$~',
+            $request->getUri()->getPath()
+        );
+        self::assertSame('https://example.test', $request->getUri()->getScheme() . '://' . $request->getUri()->getHost());
+        self::assertSame('Bearer test-token', $request->getHeaderLine('Authorization'));
+        try {
+            $api->getExecutionTrace(...$arguments);
+            self::fail('Expected an HTTP error.');
+        } catch (ApiException $exception) {
+            self::assertSame(403, $exception->getCode());
+            self::assertSame('{"detail":"Forbidden"}', $exception->getResponseBody());
+        }
+    }
+
+    public function testGetExecutionTraceResponse(): void
+    {
+        $arguments = [56, null, null, null, null, null];
+        $http = new MockHttpClient(new MockResponse($this->responseBody('\Ibexa\AgentPlatform\Model\ExecutionTraceResponseSchema')));
+        $api = new ExecutionsApi($http);
+        [$value, $status, $headers] = $api->getExecutionTraceWithHttpInfo(...$arguments);
+
+        self::assertSame(200, $status);
+        self::assertIsArray($headers);
+        $this->assertResponseType('\Ibexa\AgentPlatform\Model\ExecutionTraceResponseSchema', $value);
+    }
+
     public function testListExecutionStepsContract(): void
     {
         $arguments = [56, null, null];
